@@ -1,0 +1,20 @@
+{
+  "source": "code-archive",
+  "source_name": "thanwy-assistant-phase1.zip",
+  "capabilities": [
+    { "capability": "application code and routes", "source": "React/Vite code archive with /, /auth, and /dashboard", "outcome": "recreated in TanStack Start; Arabic home, sign-in, and protected student dashboard verified at phone and desktop sizes", "status": "verified", "next_action": "none" },
+    { "capability": "database schema", "source": "profiles table migration in supabase/001_profiles.sql", "outcome": "profiles and protected student/admin roles migrated to Lovable Cloud; new signups receive a profile and student role", "status": "verified", "next_action": "none; Cloud schema linter is clean" },
+    { "capability": "application records", "source": "no record export included; source inventory found no bundled data", "outcome": "migrate existing profile rows when a sanitized export is supplied", "status": "pending", "next_action": "request CSV or JSON profile export after preview" },
+    { "capability": "authentication identities", "source": "email/password Supabase Auth in source; no user export included", "outcome": "replace with Lovable Cloud email/password auth; imported accounts still need first-visit email verification and password setup", "status": "pending", "next_action": "request users export with original IDs, email addresses, profiles, roles, and memberships" },
+    { "capability": "authorization and roles", "source": "profiles.role supports student/admin; no admin interface or role checks found", "outcome": "roles are stored separately in a protected user_roles table; the identity mapping table is private to trusted backend operations", "status": "pending", "next_action": "import existing role values and verify access after the users export arrives" },
+    { "capability": "uploaded file bytes", "source": "no app storage or uploaded assets detected", "outcome": "none to migrate", "status": "not_applicable", "next_action": "none" },
+    { "capability": "external providers", "source": "source SDK uses a separate Supabase project for auth and database", "outcome": "replace database and auth with Lovable Cloud; no other providers detected", "status": "migrated", "next_action": "complete signed-in verification when an account/export is available" },
+    { "capability": "public endpoints", "source": "none detected", "outcome": "none to recreate", "status": "not_applicable", "next_action": "none" },
+    { "capability": "callbacks and webhooks", "source": "no custom callback, webhook, or external caller detected", "outcome": "use Lovable Cloud auth flows; no custom callbacks to preserve", "status": "not_applicable", "next_action": "none" },
+    { "capability": "schedules", "source": "none detected", "outcome": "none to recreate", "status": "not_applicable", "next_action": "none" },
+    { "capability": "secrets", "source": "VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY placeholders only; no secret values supplied", "outcome": "use Cloud-generated public connection settings; no third-party credentials required", "status": "verified", "next_action": "include Cloud configuration in the project commit" },
+    { "capability": "AI tutoring engine", "source": "README and UI label the engine as a future Phase 3 feature; no AI calls or provider integration found", "outcome": "keep the current Phase 1 placeholder and platform status; do not claim live tutoring", "status": "not_in_source", "next_action": "none for this migration" },
+    { "capability": "cutover", "source": "no existing user/data exports supplied", "outcome": "Cloud becomes the app backend; legacy account/data migration remains pending", "status": "pending", "next_action": "import sanitized records and users, then complete first-login checks" },
+    { "capability": "verification", "source": "source archive only", "outcome": "preview routes, signup form, password length, signed-out gate, and Cloud policies verified; authenticated profile read and imported-user checks remain pending", "status": "pending", "next_action": "complete a real signed-in profile check after a user export is available" }
+  ]
+}

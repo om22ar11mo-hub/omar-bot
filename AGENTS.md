@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Migration architecture
+- Use TanStack file routes for migrated screens and Lovable Cloud for app-owned profiles and protected roles; this keeps navigation framework-native and permission data outside editable profile fields.
