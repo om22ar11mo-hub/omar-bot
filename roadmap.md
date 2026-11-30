@@ -3,4 +3,5 @@
 - [x] Rebuild the Arabic home, sign-in, and protected student dashboard in TanStack Start.
 - [x] Move profile and role storage to Lovable Cloud and wire email/password auth.
 - [x] Verify the preview, route behavior, password rule, and database access policies.
+- [x] Apply the uploaded interactive lesson redesign to the Arabic homepage.
 - [ ] Import source profiles and users when sanitized exports are provided; blocked until files arrive.

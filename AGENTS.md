@@ -31,3 +31,4 @@ use the editor.
 
 ## Migration architecture
 - Use TanStack file routes for migrated screens and Lovable Cloud for app-owned profiles and protected roles; this keeps navigation framework-native and permission data outside editable profile fields.
+- Keep interactive lesson demonstrations in focused components separate from page routes; this isolates their state from route content.

@@ -51,9 +51,9 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.978 0.015 165);
+  --background: oklch(0.985 0.005 190);
   --foreground: oklch(0.22 0.04 188);
-  --card: oklch(0.997 0.006 165);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.22 0.04 188);
   --popover: oklch(0.997 0.006 165);
   --popover-foreground: oklch(0.22 0.04 188);
@@ -83,7 +83,6 @@
   --sidebar-accent-foreground: oklch(0.25 0.045 82);
   --sidebar-border: oklch(0.87 0.03 171);
   --sidebar-ring: oklch(0.56 0.11 176);
-  --hero-shade: oklch(0.16 0.04 186 / 68%);
   --code-surface: oklch(0.24 0.04 185);
   --code-text: oklch(0.94 0.02 170);
 }
@@ -162,24 +161,10 @@
   line-height: 1;
 }
 
-.hero-photo {
-  object-position: 68% center;
-}
-
-.hero-shade {
-  background-color: var(--hero-shade);
-}
-
 .sample-code {
   background-color: var(--code-surface);
   color: var(--code-text);
   font-family: var(--font-mono);
-}
-
-@media (max-width: 640px) {
-  .hero-photo {
-    object-position: 52% center;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
