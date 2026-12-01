@@ -14,12 +14,66 @@ export type Database = {
   }
   public: {
     Tables: {
+      activity_logs: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          event: string
+          id: string
+          level: string
+          meta: NonNullable<Json>
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          event: string
+          id?: string
+          level: string
+          meta?: NonNullable<Json>
+          user_id?: string | null
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          event?: string
+          id?: string
+          level?: string
+          meta?: NonNullable<Json>
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      app_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          updated_by: string | null
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          updated_by?: string | null
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          updated_by?: string | null
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
           full_name: string | null
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           full_name?: string | null
@@ -32,6 +86,69 @@ export type Database = {
         }
         Relationships: []
       }
+      questions: {
+        Row: {
+          answer: Json | null
+          created_at: string
+          error: string | null
+          has_image: boolean
+          id: string
+          input_code: string
+          input_text: string
+          input_tokens: number | null
+          latency_ms: number | null
+          model: string | null
+          output_tokens: number | null
+          platform: string
+          provider: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: Json | null
+          created_at?: string
+          error?: string | null
+          has_image?: boolean
+          id?: string
+          input_code?: string
+          input_text?: string
+          input_tokens?: number | null
+          latency_ms?: number | null
+          model?: string | null
+          output_tokens?: number | null
+          platform: string
+          provider?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          answer?: Json | null
+          created_at?: string
+          error?: string | null
+          has_image?: boolean
+          id?: string
+          input_code?: string
+          input_text?: string
+          input_tokens?: number | null
+          latency_ms?: number | null
+          model?: string | null
+          output_tokens?: number | null
+          platform?: string
+          provider?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "questions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_identity_map: {
         Row: {
           cloud_user_id: string
@@ -39,6 +156,7 @@ export type Database = {
           source_user_id: string
           verified_email: string
         }
+        ComputedFields: never
         Insert: {
           cloud_user_id: string
           mapped_at?: string
@@ -59,6 +177,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -76,7 +195,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "student" | "admin"
